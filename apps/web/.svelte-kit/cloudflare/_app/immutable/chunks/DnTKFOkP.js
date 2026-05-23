@@ -1,0 +1,1 @@
+import{q as e}from"./DkkNoM1x.js";import"./BVAoRRq9.js";var t=e(!1),n=`queue.staffToken`,r=()=>{typeof window>`u`||t.set(window.localStorage.getItem(n)!==null)},i=()=>{t.set(!0)},a=()=>{typeof window<`u`&&window.localStorage.removeItem(n),t.set(!1)};export{t as i,r as n,i as r,a as t};

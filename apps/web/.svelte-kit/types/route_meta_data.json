@@ -1,0 +1,10 @@
+{
+	"/": [],
+	"/dev/inspect": [
+		"src/routes/dev/inspect/+page.ts"
+	],
+	"/issue": [],
+	"/recover": [],
+	"/staff": [],
+	"/ticket": []
+}

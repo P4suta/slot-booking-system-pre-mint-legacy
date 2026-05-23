@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<coverage generated="1778546679526" clover="3.2.0">
+  <project timestamp="1778546679526" name="All files">
+    <metrics statements="98" coveredstatements="97" conditionals="44" coveredconditionals="43" methods="37" coveredmethods="36" elements="179" coveredelements="176" complexity="0" loc="98" ncloc="98" packages="1" files="5" classes="5"/>
+    <file name="DeterministicClock.ts" path="/workspace/packages/test-fixtures/src/DeterministicClock.ts">
+      <metrics statements="29" coveredstatements="29" conditionals="9" coveredconditionals="8" methods="12" coveredmethods="12"/>
+      <line num="48" count="6" type="stmt"/>
+      <line num="49" count="6" type="stmt"/>
+      <line num="50" count="6" type="stmt"/>
+      <line num="53" count="6" type="stmt"/>
+      <line num="57" count="1" type="stmt"/>
+      <line num="60" count="8" type="stmt"/>
+      <line num="61" count="8" type="stmt"/>
+      <line num="62" count="8" type="stmt"/>
+      <line num="63" count="8" type="stmt"/>
+      <line num="64" count="8" type="stmt"/>
+      <line num="66" count="8" type="stmt"/>
+      <line num="67" count="8" type="cond" truecount="2" falsecount="0"/>
+      <line num="68" count="2" type="stmt"/>
+      <line num="69" count="8" type="stmt"/>
+      <line num="73" count="1" type="stmt"/>
+      <line num="74" count="1" type="stmt"/>
+      <line num="79" count="6" type="cond" truecount="2" falsecount="0"/>
+      <line num="80" count="5" type="stmt"/>
+      <line num="93" count="4" type="stmt"/>
+      <line num="94" count="4" type="stmt"/>
+      <line num="95" count="7" type="stmt"/>
+      <line num="96" count="7" type="cond" truecount="1" falsecount="1"/>
+      <line num="97" count="7" type="cond" truecount="2" falsecount="0"/>
+      <line num="98" count="1" type="stmt"/>
+      <line num="100" count="6" type="stmt"/>
+      <line num="103" count="7" type="stmt"/>
+      <line num="109" count="4" type="stmt"/>
+      <line num="110" count="4" type="stmt"/>
+      <line num="115" count="3" type="stmt"/>
+    </file>
+    <file name="FakeQuotaExceededStorage.ts" path="/workspace/packages/test-fixtures/src/FakeQuotaExceededStorage.ts">
+      <metrics statements="22" coveredstatements="21" conditionals="13" coveredconditionals="13" methods="11" coveredmethods="10"/>
+      <line num="18" count="1" type="stmt"/>
+      <line num="20" count="28" type="stmt"/>
+      <line num="22" count="1" type="stmt"/>
+      <line num="25" count="2" type="stmt"/>
+      <line num="34" count="8" type="stmt"/>
+      <line num="38" count="8" type="cond" truecount="2" falsecount="0"/>
+      <line num="42" count="2" type="stmt"/>
+      <line num="46" count="1" type="stmt"/>
+      <line num="47" count="1" type="cond" truecount="2" falsecount="0"/>
+      <line num="51" count="2" type="cond" truecount="2" falsecount="0"/>
+      <line num="55" count="9" type="stmt"/>
+      <line num="57" count="9" type="stmt"/>
+      <line num="60" count="9" type="stmt"/>
+      <line num="61" count="9" type="cond" truecount="2" falsecount="0"/>
+      <line num="62" count="2" type="stmt"/>
+      <line num="64" count="7" type="stmt"/>
+      <line num="68" count="1" type="stmt"/>
+      <line num="72" count="1" type="stmt"/>
+      <line num="77" count="13" type="stmt"/>
+      <line num="78" count="13" type="stmt"/>
+      <line num="79" count="13" type="stmt"/>
+      <line num="84" count="0" type="stmt"/>
+    </file>
+    <file name="FakeRateLimitBinding.ts" path="/workspace/packages/test-fixtures/src/FakeRateLimitBinding.ts">
+      <metrics statements="13" coveredstatements="13" conditionals="8" coveredconditionals="8" methods="5" coveredmethods="5"/>
+      <line num="29" count="6" type="stmt"/>
+      <line num="31" count="6" type="stmt"/>
+      <line num="32" count="6" type="cond" truecount="2" falsecount="0"/>
+      <line num="33" count="1" type="stmt"/>
+      <line num="38" count="14" type="stmt"/>
+      <line num="39" count="14" type="cond" truecount="2" falsecount="0"/>
+      <line num="40" count="14" type="stmt"/>
+      <line num="41" count="14" type="stmt"/>
+      <line num="42" count="14" type="stmt"/>
+      <line num="47" count="2" type="cond" truecount="2" falsecount="0"/>
+      <line num="48" count="1" type="stmt"/>
+      <line num="53" count="2" type="cond" truecount="2" falsecount="0"/>
+      <line num="58" count="1" type="stmt"/>
+    </file>
+    <file name="RecordingDevLogPublisher.ts" path="/workspace/packages/test-fixtures/src/RecordingDevLogPublisher.ts">
+      <metrics statements="17" coveredstatements="17" conditionals="10" coveredconditionals="10" methods="3" coveredmethods="3"/>
+      <line num="22" count="5" type="stmt"/>
+      <line num="23" count="5" type="stmt"/>
+      <line num="24" count="5" type="stmt"/>
+      <line num="27" count="8" type="stmt"/>
+      <line num="28" count="8" type="cond" truecount="2" falsecount="0"/>
+      <line num="29" count="3" type="stmt"/>
+      <line num="30" count="3" type="cond" truecount="2" falsecount="0"/>
+      <line num="31" count="3" type="cond" truecount="2" falsecount="0"/>
+      <line num="32" count="3" type="stmt"/>
+      <line num="34" count="5" type="stmt"/>
+      <line num="35" count="5" type="stmt"/>
+      <line num="40" count="4" type="cond" truecount="2" falsecount="0"/>
+      <line num="41" count="3" type="stmt"/>
+      <line num="42" count="3" type="cond" truecount="2" falsecount="0"/>
+      <line num="47" count="1" type="stmt"/>
+      <line num="48" count="1" type="stmt"/>
+      <line num="49" count="1" type="stmt"/>
+    </file>
+    <file name="WSRaceArbitrary.ts" path="/workspace/packages/test-fixtures/src/WSRaceArbitrary.ts">
+      <metrics statements="17" coveredstatements="17" conditionals="4" coveredconditionals="4" methods="6" coveredmethods="6"/>
+      <line num="70" count="1" type="stmt"/>
+      <line num="72" count="1" type="stmt"/>
+      <line num="73" count="388" type="stmt"/>
+      <line num="77" count="1" type="stmt"/>
+      <line num="78" count="5" type="cond" truecount="2" falsecount="0"/>
+      <line num="79" count="5" type="stmt"/>
+      <line num="80" count="5" type="stmt"/>
+      <line num="81" count="5" type="stmt"/>
+      <line num="83" count="5" type="stmt"/>
+      <line num="85" count="232" type="stmt"/>
+      <line num="87" count="5" type="stmt"/>
+      <line num="88" count="449" type="cond" truecount="2" falsecount="0"/>
+      <line num="93" count="313" type="stmt"/>
+      <line num="98" count="5" type="stmt"/>
+      <line num="100" count="116" type="stmt"/>
+      <line num="102" count="5" type="stmt"/>
+      <line num="109" count="5" type="stmt"/>
+    </file>
+  </project>
+</coverage>

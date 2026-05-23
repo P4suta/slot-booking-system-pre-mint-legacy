@@ -1,0 +1,13 @@
+import { Schema } from "effect";
+/**
+ * Lift a Schema into a fast-check `Arbitrary`. Tests and property
+ * suites derive sample generators from the boundary schema instead
+ * of hand-rolling fixtures.
+ *
+ * The `unknown`-free cast bridges Effect's re-exported FastCheck
+ * Arbitrary and the project's pinned `fast-check` major; the surface
+ * API (`fc.assert` / `fc.property`) is stable across the bump.
+ */
+export const schemaToArbitrary = (s) => Schema.toArbitrary(s);
+export { schemaToOpenAPISchema, } from "./openapi.js";
+//# sourceMappingURL=index.js.map

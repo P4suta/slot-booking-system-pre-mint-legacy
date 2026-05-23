@@ -1,0 +1,1 @@
+import{V as e}from"./DkkNoM1x.js";import{t}from"./C_p9MUHq.js";var n=e=>`terminal`in e,r=e({value:null}),i=e=>{let t=n(e)?`staff`:`anonymous`,r=n(e)?` terminal=${String(e.terminal.length)}`:``;return`${t} waitingCount=${String(e.waitingCount)}${r}`},a=e=>{r.value=e,t.emit({kind:`StoreMutation`,store:`shopState`,summary:i(e),at:Date.now()})};export{a as n,r,n as t};

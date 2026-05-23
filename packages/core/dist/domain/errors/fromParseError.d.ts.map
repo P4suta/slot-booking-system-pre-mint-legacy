@@ -1,0 +1,1 @@
+{"version":3,"file":"fromParseError.d.ts","sourceRoot":"","sources":["../../../src/domain/errors/fromParseError.ts"],"names":[],"mappings":"AAAA,OAAO,KAAK,EAAE,WAAW,EAAE,MAAM,QAAQ,CAAA;AAKzC;;;;;;;;;;;;;;;;;GAiBG;AACH,eAAO,MAAM,cAAc,GAAI,OAAO,WAAW,CAAC,KAAK,KAAG,MAKzD,CAAA;AAED;;;;;;;;;;;;;;;;;;GAkBG;AACH,eAAO,MAAM,mBAAmB,GAAI,OAAO,WAAW,CAAC,KAAK,KAAG,MAAM,GAAG,SAoBvE,CAAA"}

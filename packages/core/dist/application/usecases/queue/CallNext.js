@@ -1,0 +1,62 @@
+import { Temporal } from "@js-temporal/polyfill";
+import { Effect } from "effect";
+import { QueueEmptyError, } from "../../../domain/errors/Errors.js";
+import { head, nextCallable } from "../../../domain/queue/projection.js";
+import { applyCall } from "../../../domain/queue/transitions.js";
+import { Clock } from "../../ports/Clock.js";
+import { TicketRepository } from "../../ports/EventSourcedRepository.js";
+import { applyAndPersist } from "../_withUseCaseEnv.js";
+/** ADR-0067 EDF grace window — promote a reservation when its
+ *  appointmentAt is within `now + grace`. */
+const DEFAULT_GRACE_MINUTES = 5;
+/**
+ * CallNext — pick the head of the named lane (or the first non-empty
+ * lane along the preferred-lane chain when `lane` is omitted) and
+ * transition it to Called. The use case re-derives the head from a
+ * fresh projection over `repo.listAll()` (the in-memory adapter walks
+ * the map; the DurableObject adapter issues an indexed scan).
+ *
+ * Returns the called ticket so the staff dashboard can render the
+ * callout immediately. `actor` defaults to `staff`; the no-show
+ * sweep alarm passes `system`.
+ */
+export const CallNext = (lane, actor = "staff") => Effect.gen(function* () {
+    const repo = yield* TicketRepository;
+    const clock = yield* Clock;
+    const all = yield* repo.listAll();
+    const tickets = new Map();
+    for (const t of all)
+        tickets.set(t.id, t);
+    // When the operator names a lane, head-of-lane wins (ADR-0062 +
+    // ADR-0065 displaySeq order). When the lane is omitted, EDF +
+    // chain selection picks the next callable: a reservation whose
+    // appointmentAt ≤ now+grace pre-empts the priority>walkIn>reservation
+    // chain (ADR-0067).
+    const grace = Temporal.Duration.from({ minutes: DEFAULT_GRACE_MINUTES });
+    const now = yield* clock.nowInstant;
+    const next = lane !== undefined ? head({ tickets }, lane) : nextCallable({ tickets }, now, grace);
+    if (next === null)
+        return yield* Effect.fail(new QueueEmptyError({}));
+    // `repo.load(next.id)` defensively maps a missing aggregate / a
+    // non-Waiting load result to QueueEmpty. Both arms cover a race
+    // window only the multi-writer DO can hit (head() saw the row,
+    // load() did not / saw it after a transition).
+    const loaded = yield* repo
+        .load(next.id)
+        .pipe(Effect.catchTag("AggregateNotFound", () => Effect.fail(new QueueEmptyError({}))));
+    /* v8 ignore next 3 */
+    if (loaded.state.state !== "Waiting") {
+        return yield* Effect.fail(new QueueEmptyError({}));
+    }
+    const waiting = loaded.state;
+    return yield* applyAndPersist({
+        loaded,
+        apply: (at, eventId) => applyCall(waiting, { at, eventId, calledBy: actor }),
+        log: {
+            tag: "CallNext",
+            code: "I_USECASE_CALL_NEXT",
+            data: { ticketId: next.id, seq: next.seq, lane: waiting.lane },
+        },
+    });
+});
+//# sourceMappingURL=CallNext.js.map

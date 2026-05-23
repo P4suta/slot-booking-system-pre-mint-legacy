@@ -1,0 +1,1 @@
+This folder contains the built output assets for the worker "default" generated at 2026-05-12T00:44:40.121Z.
